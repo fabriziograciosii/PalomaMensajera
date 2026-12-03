@@ -4,15 +4,18 @@ import type { ICorreo } from "./ICorreo"
 // RF-01: Correo electrónico
 export class Correo implements ICorreo {
 
+    // ABSTRACCION: Correo solo modela lo que necesitamos (remitente, destinatarios, asunto, cuerpo, leido, favorito)
     private readonly _id: number
 
     private _asunto: string
 
     private _cuerpo: string
-    private readonly _remitente: IContactoConsulta // Inversión de dependencias (D): depende de la interfaz, no de Contacto
+    // ASOCIACION: Correo conoce al remitente a través de la interfaz, pero no lo crea ni controla su ciclo de vida
+    private readonly _remitente: IContactoConsulta // D DE SOLID (inversión de dependencias): depende de la interfaz, no de Contacto concreto
 
 
     private _destinatarios: IContactoConsulta[]
+    // ENCAPSULAMIENTO: _leido es privado, solo se modifica desde adentro con marcarLeido()/marcarNoLeido()
     private _leido: boolean
 
     private _favorito: boolean

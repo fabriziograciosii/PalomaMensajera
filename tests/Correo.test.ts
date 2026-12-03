@@ -87,6 +87,7 @@ describe("proteccion de los destinatarios", () => {
 })
 
 describe("correos y agenda de contactos", () => {
+    // ASOCIACION: el Correo sigue teniendo su remitente aunque ese contacto se borre de la agenda (no lo crea ni lo controla)
     test("eliminar un contacto de la agenda no elimina ni cambia los correos que lo referencian", () => {
         const agenda = new Agenda()
         agenda.agregar(ignacio)

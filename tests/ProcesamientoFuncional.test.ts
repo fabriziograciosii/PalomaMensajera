@@ -22,6 +22,7 @@ describe('GestorCorreos - procesamiento funcional (RF-10)', () => {
         expect(gestor.obtenerAsuntos(yo, TipoBandeja.ENTRADA)).toEqual([]);
     });
 
+    // FUNCIONES DE PRIMERA CLASE / DEPENDENCIA: la condición es una función lambda pasada como parámetro, usada solo para esta llamada
     test('obtenerCorreosQueCumplan() filtra con la condición recibida', () => {
         const gestor = new GestorCorreos();
         gestor.recibirCorreo(profesora, 'Examen', 'Hola', [yo]);
@@ -48,6 +49,7 @@ describe('GestorCorreos - favoritos con filtro (RF-09)', () => {
     const amigo = new Contacto('Jere Gomez', 'jere@gmail.com');
     const yo = new Contacto('Gonzalo Rodriguez', 'gonzalo@ucp.edu.ar');
 
+    // CLOSURE: Filtros.remitenteDelDominio('@ucp.edu.ar') ya devolvió su función, y acá se la sigue usando con ese dominio
     test('consultarFavoritosConFiltro() combina favoritos con un filtro', () => {
         const gestor = new GestorCorreos();
         const deProfe = gestor.recibirCorreo(profesora, 'Examen', 'Hola', [yo]);

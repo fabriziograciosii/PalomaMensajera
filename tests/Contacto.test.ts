@@ -125,6 +125,7 @@ describe("uso a través de las interfaces", () => {
         expect(contacto.getNombreCompleto()).toBe("Fabrizio Graciosi")
     })
 
+    // L DE SOLID (sustitución de Liskov): Contacto cumple el contrato de IContactoConsulta y puede usarse en su lugar
     test("un contacto se puede usar como IContactoConsulta, de solo lectura", () => {
         const vista: IContactoConsulta = new Contacto("Gonzalo Rodríguez", "gonzalo@ucp.edu.ar")
 

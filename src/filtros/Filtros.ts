@@ -5,6 +5,8 @@ import { IContactoConsulta } from '../contactos/IContactoConsulta';
 
 
 export class Filtros {
+    // FUNCION PURA: dado el mismo correo, correo.esFavorito() siempre devuelve el mismo resultado y no modifica nada
+    // FUNCION LAMBDA: (correo) => correo.esFavorito() es una función anónima, escrita ahí mismo donde se usa
     static favorito(): IFiltro {
         return new Filtro('favorito', (correo) => correo.esFavorito());
     }
@@ -36,6 +38,8 @@ export class Filtros {
         );
     }
 
+    // FUNCION DE ORDEN SUPERIOR: recibe "dominio" y devuelve una función nueva
+    // CLOSURE: la función devuelta sigue usando "dominio" cada vez que se ejecuta, aunque remitenteDelDominio ya haya terminado
     static remitenteDelDominio(dominio: string): IFiltro {
         return new Filtro(`remitente del dominio ${dominio}`, (correo) =>
             correo.getRemitente().getDireccion().toLowerCase().endsWith(dominio.toLowerCase())
@@ -51,11 +55,15 @@ export class Filtros {
     static personalizado(criterio: (correo: ICorreoConsulta) => boolean): IFiltro {
         return new Filtro('personalizado', criterio);
     }
+    
+    // static idPar(): IFiltro {
+    //     return new Filtro('id par', (correo) => correo.getId() % 2 === 0);
+    // }
 
     static conNombre(nombre: string, filtro: IFiltro): IFiltro {
         return new Filtro(nombre, (correo) => filtro.cumple(correo));
     }
-    // O de SOLID (abierto/cerrado): combina sin modificar nada existente
+    // O DE SOLID (abierto/cerrado): combina filtros sin modificar nada existente
     static todos(filtros: ReadonlyArray<IFiltro>): IFiltro {
         return new Filtro('todos', (correo) => filtros.every((filtro) => filtro.cumple(correo)));
     }

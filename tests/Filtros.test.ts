@@ -126,13 +126,13 @@ describe("Filtros todos, alguno, no, personalizado)", () => {
         expect(filtro.cumple(correo)).toBe(true);
     });
 
-    test("todos() combina filtros con Y lógico", () => {
+    // O DE SOLID / FUNCION DE ORDEN SUPERIOR: todos() combina filtros existentes (AND) sin modificarlos
+    test("combina filtros con y", () => {
         const correo = new Correo(1, "Aviso", "Hola", remitente, [destinatario]);
 
 
         correo.marcarFavorito();
         const filtro = Filtros.todos([Filtros.favorito(), Filtros.noLeido()]);
-
 
         expect(filtro.cumple(correo)).toBe(true);
 
@@ -143,6 +143,7 @@ describe("Filtros todos, alguno, no, personalizado)", () => {
 
     });
 
+    // FUNCION DE ORDEN SUPERIOR: alguno() combina filtros con OR lógico, sin modificar los filtros que recibe
     test("alguno() combina filtros con O lógico", () => {
         const correo = new Correo(1, "Aviso", "Hola", remitente, [destinatario]);
 
@@ -159,6 +160,7 @@ describe("Filtros todos, alguno, no, personalizado)", () => {
 
     });
 
+    // FUNCION DE ORDEN SUPERIOR: no() invierte (NOT) el resultado de cualquier filtro que reciba
     test("no() invierte el resultado de un filtro", () => {
 
         const correo = new Correo(1, "Aviso", "Hola", remitente, [destinatario]);
@@ -239,6 +241,7 @@ describe('Filtros - bloques para armar filtros', () => {
         expect(Filtros.cuerpoContiene('entrega').cumple(enAsunto)).toBe(false);
     });
 
+    // CLOSURE: remitenteDelDominio(dominio) devuelve una función que sigue usando "dominio" cada vez que se ejecuta
     test('remitenteDelDominio() compara el final de la dirección del remitente', () => {
         const deUcp = new Correo(1, 'Aviso', 'Hola', ucp, [destinatario]);
         const deOtro = new Correo(2, 'Aviso', 'Hola', otro, [destinatario]);
@@ -254,4 +257,12 @@ describe('Filtros - bloques para armar filtros', () => {
         expect(Filtros.remitenteEs(otro).cumple(deOtro)).toBe(true);
         expect(Filtros.remitenteEs(otro).cumple(deUcp)).toBe(false);
     });
+
+    //    test('idPar() cumple solo con correos de id par', () => {
+      //  const par = new Correo(2, 'Aviso', 'Hola', ucp, [destinatario]);
+      //  const impar = new Correo(3, 'Aviso', 'Hola', ucp, [destinatario]);
+
+      //  expect(Filtros.idPar().cumple(par)).toBe(true);
+       // expect(Filtros.idPar().cumple(impar)).toBe(false);
+    //});
 });

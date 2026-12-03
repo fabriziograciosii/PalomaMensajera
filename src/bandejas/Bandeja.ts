@@ -6,6 +6,7 @@ import { Correo } from "../correos/Correo"
 // RF-06: Bandejas (Entrada/Enviados/Borradores/Eliminados)
 export class Bandeja implements IBandeja {
     private readonly _tipo: TipoBandeja;
+    // AGREGACION: Bandeja agrupa Correos, pero un Correo podría existir sin pertenecer a esta bandeja
     private _correos: Correo[] = [];
 
     constructor(tipo: TipoBandeja) {

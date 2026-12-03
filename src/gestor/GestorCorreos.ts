@@ -135,7 +135,7 @@ export class GestorCorreos implements IGestorCorreos {
         cuerpo: string,
         destinatarios: ReadonlyArray<IContactoConsulta>
     ): ICorreoConsulta | undefined {
-        // remitente: IContactoConsulta -> Sustitución de Liskov (L): acepta cualquier implementación
+        // L DE SOLID (sustitución de Liskov): remitente como IContactoConsulta, acepta cualquier implementación
         const destinatariosUnicos = this.destinatariosUnicos(destinatarios);
         const copiaRemitente = new Correo(this.generarId(), asunto, cuerpo, remitente, [...destinatariosUnicos]);
         const puedeEnviarse = copiaRemitente.esValido();
@@ -165,6 +165,7 @@ export class GestorCorreos implements IGestorCorreos {
 
         return correo !== undefined;
     }
+    // POLIMORFISMO: consultarConFiltro llama filtro.cumple(correo) sin saber qué IFiltro es
     // RF-09: favoritos — ejemplo de POLIMORFISMO en tu propio código
     consultarFavoritos(propietario: IContactoConsulta): ReadonlyArray<ICorreoConsulta> {
     return Object.values(TipoBandeja)
@@ -217,6 +218,7 @@ export class GestorCorreos implements IGestorCorreos {
     ): ReadonlyArray<ICorreoConsulta> {
         return this.consultarBandeja(propietario, tipo).filter(condicion);
     }
+        // I DE SOLID (segregación de interfaces): devuelve ICorreoConsulta/IContactoConsulta, solo lectura
         // RF-04: búsqueda (solo lectura: ICorreoConsulta/IContactoConsulta -> segregación de interfaces)
         buscarCorreos(propietario: IContactoConsulta, texto: string): ReadonlyArray<ICorreoConsulta> {
         const buscado = texto.toLowerCase();
@@ -257,6 +259,8 @@ export class GestorCorreos implements IGestorCorreos {
         buzon.agregar(correo, destino);
         this._ubicacionActual.set(correo.getId(), { direccion: clave, tipo: destino });
     }
+    // S DE SOLID (debilidad): GestorCorreos no solo orquesta, también crea objetos concretos acá
+    // D DE SOLID (debilidad): new Buzon() directo, depende de la clase concreta, no de una interfaz
     // DEBILIDAD reconocida (D floja): crea objetos concretos directamente
     private crearBuzon(clave: string): Buzon {
         const buzon = new Buzon();
@@ -282,6 +286,9 @@ export class GestorCorreos implements IGestorCorreos {
         return id;
     }
 
+    // DEPENDENCIA: usa el IFiltro solo durante esta llamada (como parámetro), no lo guarda como atributo
+    // FUNCIONES DE PRIMERA CLASE: el filtro (que por dentro es una función) se recibe como parámetro, como cualquier otro valor
+    // FUNCION DE ORDEN SUPERIOR: recibe otra función (filtro) como parámetro
     consultarConFiltro(propietario: IContactoConsulta, tipo: TipoBandeja, filtro: IFiltro): ReadonlyArray<ICorreoConsulta> {
     return this.consultarBandeja(propietario, tipo).filter((correo) => filtro.cumple(correo));
     }

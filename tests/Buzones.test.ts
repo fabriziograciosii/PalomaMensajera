@@ -130,7 +130,7 @@ describe("Buzones - estado independiente por copia", () => {
         expect(gestor.consultarNoLeidos(gonzalo, TipoBandeja.ENTRADA).length).toBe(1)
     })
 
-    test("Si Fabrizio elimina su copia, la de Gonzalo sigue en su Entrada", () => {
+    test("Si Fabrizio elimina su copia, la de Gonzalo sigue en su Entrada", () => { //eliminar
         const gestor = new GestorCorreos()
         gestor.enviarCorreo(ignacio, "Examen", "Trae tu DNI", [fabrizio, gonzalo])
         const copiaDeFabrizio = gestor.consultarBandeja(fabrizio, TipoBandeja.ENTRADA)[0]
@@ -143,12 +143,12 @@ describe("Buzones - estado independiente por copia", () => {
         expect(gestor.consultarBandeja(gonzalo, TipoBandeja.ELIMINADOS).length).toBe(0)
     })
 
-    test("Si Fabrizio restaura su copia, vuelve a la Entrada de Fabrizio", () => {
+    test("Si Fabrizio restaura su copia, vuelve a la Entrada de Fabrizio", () => { //eliminar y restaurar
         const gestor = new GestorCorreos()
         gestor.enviarCorreo(ignacio, "Examen", "Trae tu DNI", [fabrizio, gonzalo])
         const copiaDeFabrizio = gestor.consultarBandeja(fabrizio, TipoBandeja.ENTRADA)[0]
         gestor.eliminarCorreo(copiaDeFabrizio.getId())
-
+        expect(gestor.consultarBandeja(fabrizio, TipoBandeja.ELIMINADOS).length).toBe(1)
         gestor.restaurarCorreo(copiaDeFabrizio.getId())
 
         expect(gestor.consultarBandeja(fabrizio, TipoBandeja.ENTRADA).length).toBe(1)
@@ -178,6 +178,7 @@ describe("Buzones - direcciones repetidas y buzones inexistentes", () => {
         expect(gestor.consultarBandeja(ignacio, TipoBandeja.ENTRADA).length).toBe(1)
     })
 
+    // COMPOSICION: el Buzon ya tiene sus 4 Bandejas creadas (vacías) apenas existe, porque las crea él mismo en su constructor
     test("Consultar el buzón de alguien que nunca operó devuelve una lista vacía", () => {
         const gestor = new GestorCorreos()
 

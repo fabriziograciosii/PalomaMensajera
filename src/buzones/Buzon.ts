@@ -10,7 +10,7 @@ export class Buzon implements IBuzon {
     private readonly _bandejas: Record<TipoBandeja, Bandeja> = Object.values(TipoBandeja).reduce(
         (acumulado, tipo) => ({ ...acumulado, [tipo]: new Bandeja(tipo) }),
         {} as Record<TipoBandeja, Bandeja>
-    ); // Composición (no herencia): Buzon está hecho DE Bandejas, no ES una Bandeja
+    ); // COMPOSICION: Buzon crea sus propias Bandeja en el constructor; sin el Buzon, esas Bandeja no existen
 
     agregar(correo: Correo, tipo: TipoBandeja): boolean {
         return this._bandejas[tipo].agregar(correo);

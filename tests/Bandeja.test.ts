@@ -37,6 +37,7 @@ describe('Entidad Bandeja (RF-06)', () => {
         expect(bandeja.obtenerCorreos().length).toBe(1);
     });
 
+    // AGREGACION: quitar el correo de la bandeja no lo destruye, el correo sigue existiendo independiente de la bandeja
     test('Permite quitar un correo que está en la bandeja', () => {
         const bandeja = new Bandeja(TipoBandeja.ENTRADA);
         const correo = new Correo(1, 'Asunto', 'Cuerpo', remitente, [destinatario]);
