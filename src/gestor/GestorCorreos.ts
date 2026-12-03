@@ -260,8 +260,7 @@ export class GestorCorreos implements IGestorCorreos {
         this._ubicacionActual.set(correo.getId(), { direccion: clave, tipo: destino });
     }
     // S DE SOLID (debilidad): GestorCorreos no solo orquesta, también crea objetos concretos acá
-    // D DE SOLID (debilidad): new Buzon() directo, depende de la clase concreta, no de una interfaz
-    // DEBILIDAD reconocida (D floja): crea objetos concretos directamente
+    // D DE SOLID (debilidad): new Buzon() directo, depende de la clase concreta, no de una interfaz    
     private crearBuzon(clave: string): Buzon {
         const buzon = new Buzon();
         this._buzones.set(clave, buzon);
@@ -286,9 +285,6 @@ export class GestorCorreos implements IGestorCorreos {
         return id;
     }
 
-    // DEPENDENCIA: usa el IFiltro solo durante esta llamada (como parámetro), no lo guarda como atributo
-    // FUNCIONES DE PRIMERA CLASE: el filtro (que por dentro es una función) se recibe como parámetro, como cualquier otro valor
-    // FUNCION DE ORDEN SUPERIOR: recibe otra función (filtro) como parámetro
     consultarConFiltro(propietario: IContactoConsulta, tipo: TipoBandeja, filtro: IFiltro): ReadonlyArray<ICorreoConsulta> {
     return this.consultarBandeja(propietario, tipo).filter((correo) => filtro.cumple(correo));
     }
